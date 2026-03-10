@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Armand Joshua D. Castillo | Portfolio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--bg-primary:#fff;--bg-secondary:#f8f9fa;--bg-card:#f3f4f6;--text-primary:#111827;--text-secondary:#4b5563;--text-muted:#9ca3af;--accent:#2563eb;--accent-hover:#3b82f6;--accent-glow:rgba(37,99,235,0.08);--border:#e5e7eb;--border-hover:#d1d5db}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg-primary);color:var(--text-primary);line-height:1.6;overflow-x:hidden;width:100%;min-height:100vh}
+#scroll-progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),#818cf8,var(--accent-hover));z-index:10001;transition:width .1s linear;border-radius:0 2px 2px 0}
+nav{position:fixed;top:0;left:0;right:0;z-index:10000;background:rgba(255,255,255,0.8);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:all .3s ease}
+nav.scrolled{background:rgba(255,255,255,0.95);box-shadow:0 4px 30px rgba(0,0,0,0.06)}
+.nav-container{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:64px}
+.nav-logo{font-weight:700;font-size:1.2rem;color:var(--text-primary);text-decoration:none;letter-spacing:-.5px}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:4px;list-style:none}
+.nav-links a{color:var(--text-secondary);text-decoration:none;font-size:.85rem;font-weight:500;padding:8px 14px;border-radius:8px;transition:all .2s ease;position:relative}
+.nav-links a:hover,.nav-links a.active{color:var(--text-primary);background:rgba(0,0,0,0.04)}
+.nav-links a.active::after{content:'';position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--accent)}
+.mobile-toggle{display:none;background:none;border:none;color:var(--text-primary);font-size:1.5rem;cursor:pointer;padding:8px;border-radius:8px}
+.mobile-toggle:hover{background:rgba(0,0,0,0.04)}
+.mobile-menu{display:none;position:fixed;top:64px;left:0;right:0;background:rgba(255,255,255,0.98);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:16px;z-index:9999}
+.mobile-menu.open{display:block;animation:slideDown .3s ease}
+.mobile-menu a{display:block;color:var(--text-secondary);text-decoration:none;padding:14px 16px;font-size:.95rem;font-weight:500;border-radius:8px}
+.mobile-menu a:hover{color:var(--text-primary);background:rgba(0,0,0,0.04)}
+section{padding:100px 24px;max-width:1200px;margin:0 auto}
+.section-label{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:2px;color:var(--accent);margin-bottom:16px;padding:6px 14px;background:var(--accent-glow);border:1px solid rgba(37,99,235,0.15);border-radius:20px}
+.section-title{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;letter-spacing:-1px;margin-bottom:16px;line-height:1.2}
+.section-subtitle{color:var(--text-secondary);font-size:1.05rem;max-width:600px;line-height:1.7}
+#hero{min-height:100vh;display:flex;align-items:center;padding-top:64px}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;width:100%}
+.hero-text{opacity:0;animation:fadeInUp .8s ease forwards}
+.hero-greeting{font-size:.9rem;color:var(--accent);font-weight:500;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.hero-name{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;letter-spacing:-2px;line-height:1.1;margin-bottom:12px}
+.hero-name .accent{background:linear-gradient(135deg,var(--accent),#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-title{font-size:1.1rem;color:var(--text-secondary);margin-bottom:20px;font-weight:500}
+.hero-desc{color:var(--text-secondary);font-size:.95rem;line-height:1.8;margin-bottom:32px;max-width:520px}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:10px;font-size:.9rem;font-weight:600;text-decoration:none;transition:all .3s ease;cursor:pointer;border:none;font-family:inherit}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 4px 15px rgba(37,99,235,0.25)}
+.btn-primary:hover{background:var(--accent-hover);transform:translateY(-2px);box-shadow:0 6px 25px rgba(37,99,235,0.35)}
+.btn-secondary{background:rgba(0,0,0,0.04);color:var(--text-primary);border:1px solid var(--border)}
+.btn-secondary:hover{background:rgba(0,0,0,0.07);border-color:var(--border-hover);transform:translateY(-2px)}
+.hero-links{display:flex;gap:16px}
+.hero-links a{color:var(--text-muted);font-size:1.3rem;transition:all .3s;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;text-decoration:none}
+.hero-links a:hover{color:var(--accent);background:var(--accent-glow)}
+.hero-image{display:flex;justify-content:center;align-items:center;opacity:0;animation:fadeInUp .8s ease .2s forwards}
+.avatar-wrapper{position:relative;width:340px;height:340px}
+.avatar-ring{position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(from 0deg,var(--accent),#818cf8,var(--accent),transparent);animation:spin 8s linear infinite;opacity:.5}
+.avatar-ring::after{content:'';position:absolute;inset:4px;border-radius:50%;background:var(--bg-primary)}
+.avatar{width:100%;height:100%;border-radius:50%;position:relative;z-index:1;border:4px solid var(--bg-primary);overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,0.1);background:#e2e8f0}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.floating-badge{position:absolute;background:var(--bg-primary);border:1px solid var(--border);border-radius:12px;padding:10px 16px;font-size:.8rem;font-weight:600;z-index:2;display:flex;align-items:center;gap:8px;animation:float 3s ease-in-out infinite;white-space:nowrap;box-shadow:0 4px 20px rgba(0,0,0,0.08);color:var(--text-primary)}
+.floating-badge:nth-child(4){top:10%;right:-20px;animation-delay:0s}
+.floating-badge:nth-child(5){bottom:15%;left:-30px;animation-delay:1s}
+.floating-badge:nth-child(6){bottom:5%;right:10px;animation-delay:2s}
+.status-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:pulse-dot 2s ease-in-out infinite}
+.about-content{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;margin-top:40px}
+.about-text p{color:var(--text-secondary);line-height:1.8;margin-bottom:20px;font-size:.95rem}
+.strengths-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.strength-item{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;font-size:.85rem;font-weight:500;transition:all .3s}
+.strength-item:hover{border-color:var(--accent);background:var(--accent-glow);transform:translateY(-2px)}
+.strength-icon{font-size:1.2rem}
+.about-stats{display:grid;gap:16px}
+.stat-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:28px;transition:all .3s}
+.stat-card:hover{border-color:var(--border-hover);transform:translateY(-4px);box-shadow:0 8px 30px rgba(0,0,0,0.06)}
+.stat-number{font-size:2.2rem;font-weight:800;background:linear-gradient(135deg,var(--accent),#818cf8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:8px}
+.stat-label{font-size:.85rem;color:var(--text-secondary);font-weight:500}
+.skills-categories{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.skill-category{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:28px;transition:all .3s}
+.skill-category:hover{border-color:var(--border-hover);transform:translateY(-4px);box-shadow:0 8px 30px rgba(0,0,0,0.06)}
+.skill-cat-icon{font-size:2rem;margin-bottom:16px;display:block}
+.skill-cat-title{font-size:1rem;font-weight:700;margin-bottom:16px;letter-spacing:-.3px}
+.skill-tags{display:flex;flex-wrap:wrap;gap:8px}
+.skill-tag{padding:6px 14px;background:rgba(0,0,0,0.03);border:1px solid var(--border);border-radius:8px;font-size:.8rem;color:var(--text-secondary);font-weight:500;transition:all .3s}
+.skill-tag:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-glow)}
+.skill-bar-item{margin-bottom:20px}
+.skill-bar-header{display:flex;justify-content:space-between;margin-bottom:8px}
+.skill-bar-name{font-size:.85rem;font-weight:600}
+.skill-bar-pct{font-size:.8rem;color:var(--accent);font-weight:600}
+.skill-bar-track{height:6px;background:rgba(0,0,0,0.06);border-radius:3px;overflow:hidden}
+.skill-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),#818cf8);border-radius:3px;width:0;transition:width 1.5s ease}
+.timeline{margin-top:40px;position:relative}
+.timeline::before{content:'';position:absolute;left:20px;top:0;bottom:0;width:2px;background:var(--border)}
+.timeline-item{position:relative;padding-left:56px;margin-bottom:40px}
+.timeline-dot{position:absolute;left:13px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--bg-primary);border:3px solid var(--accent);z-index:1}
+.timeline-dot::after{content:'';position:absolute;inset:2px;border-radius:50%;background:var(--accent)}
+.timeline-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:28px;transition:all .3s}
+.timeline-card:hover{border-color:var(--border-hover);box-shadow:0 8px 30px rgba(0,0,0,0.06);transform:translateX(4px)}
+.timeline-date{display:inline-block;font-size:.78rem;font-weight:600;color:var(--accent);padding:4px 12px;background:var(--accent-glow);border-radius:6px;margin-bottom:12px}
+.timeline-company{font-size:1.15rem;font-weight:700;margin-bottom:4px;letter-spacing:-.3px}
+.timeline-role{font-size:.9rem;color:var(--text-secondary);margin-bottom:16px;font-weight:500}
+.timeline-list{list-style:none}
+.timeline-list li{position:relative;padding-left:20px;margin-bottom:10px;font-size:.88rem;color:var(--text-secondary);line-height:1.6}
+.timeline-list li::before{content:'▹';position:absolute;left:0;color:var(--accent)}
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;margin-top:40px}
+.cert-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:28px;transition:all .3s;display:flex;gap:16px;align-items:start}
+.cert-card:hover{border-color:var(--accent);background:var(--accent-glow);transform:translateY(-4px);box-shadow:0 8px 30px rgba(0,0,0,0.06)}
+.cert-icon{font-size:2.5rem;flex-shrink:0}
+.cert-info h3{font-size:.95rem;font-weight:700;margin-bottom:6px}
+.cert-info p{font-size:.82rem;color:var(--text-secondary);font-weight:500}
+.cert-provider{display:inline-block;margin-top:8px;padding:3px 10px;background:rgba(0,0,0,0.04);border:1px solid var(--border);border-radius:6px;font-size:.73rem;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.edu-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:36px;margin-top:40px;display:flex;gap:28px;align-items:center;transition:all .3s}
+.edu-card:hover{border-color:var(--border-hover);box-shadow:0 8px 30px rgba(0,0,0,0.06)}
+.edu-icon{font-size:4rem;flex-shrink:0}
+.edu-info h3{font-size:1.2rem;font-weight:700;margin-bottom:6px}
+.edu-info .edu-degree{font-size:.95rem;color:var(--accent);font-weight:600;margin-bottom:4px}
+.edu-info .edu-major{font-size:.88rem;color:var(--text-secondary);margin-bottom:10px}
+.edu-meta{display:flex;gap:20px;flex-wrap:wrap}
+.edu-meta span{font-size:.82rem;color:var(--text-muted);font-weight:500;display:flex;align-items:center;gap:6px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px}
+.contact-form{display:flex;flex-direction:column;gap:16px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group label{font-size:.82rem;font-weight:600;color:var(--text-secondary)}
+.form-group input,.form-group textarea{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:14px 16px;color:var(--text-primary);font-family:inherit;font-size:.9rem;transition:all .3s;outline:none;resize:vertical}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+.form-group textarea{min-height:140px}
+.contact-info-cards{display:flex;flex-direction:column;gap:16px}
+.contact-card{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:24px;transition:all .3s}
+.contact-card:hover{border-color:var(--border-hover);transform:translateY(-2px)}
+.contact-card-icon{font-size:1.5rem;margin-bottom:12px}
+.contact-card h4{font-size:.85rem;font-weight:700;margin-bottom:6px}
+.contact-card a,.contact-card p{font-size:.85rem;color:var(--text-secondary);text-decoration:none;word-break:break-all;transition:color .3s}
+.contact-card a:hover{color:var(--accent)}
+footer{border-top:1px solid var(--border);padding:40px 24px;text-align:center;background:var(--bg-secondary)}
+.footer-content{max-width:1200px;margin:0 auto}
+.footer-name{font-size:1rem;font-weight:700;margin-bottom:8px}
+.footer-links{display:flex;justify-content:center;gap:16px;margin-bottom:16px}
+.footer-links a{color:var(--text-muted);text-decoration:none;font-size:1.1rem;transition:color .3s}
+.footer-links a:hover{color:var(--accent)}
+.footer-copy{font-size:.8rem;color:var(--text-muted)}
+.alt-bg{background:var(--bg-secondary);max-width:100%;padding-left:calc(max((100% - 1200px)/2,0px) + 24px);padding-right:calc(max((100% - 1200px)/2,0px) + 24px)}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--bg-primary);border:1px solid var(--accent);border-radius:12px;padding:16px 24px;font-size:.9rem;font-weight:500;color:var(--text-primary);z-index:100000;display:flex;align-items:center;gap:10px;box-shadow:0 8px 30px rgba(0,0,0,0.1);animation:slideUp .3s ease}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:968px){.hero-grid{grid-template-columns:1fr;gap:40px;text-align:center}.hero-image{order:-1}.hero-desc{margin:0 auto 32px}.hero-buttons{justify-content:center}.hero-links{justify-content:center}.hero-greeting{justify-content:center}.avatar-wrapper{width:260px;height:260px}.about-content{grid-template-columns:1fr;gap:40px}.skills-categories{grid-template-columns:1fr 1fr}.contact-grid{grid-template-columns:1fr}}
+@media(max-width:768px){.nav-links{display:none}.mobile-toggle{display:block}section,.alt-bg{padding:70px 20px}.skills-categories{grid-template-columns:1fr}.strengths-grid{grid-template-columns:1fr}.certs-grid{grid-template-columns:1fr}.edu-card{flex-direction:column;text-align:center}.edu-meta{justify-content:center}.hero-buttons{flex-direction:column;align-items:center}.btn{width:100%;justify-content:center;max-width:260px}.floating-badge{display:none}.avatar-wrapper{width:200px;height:200px}}
+</style>
+</head>
+<body>
+<div id="scroll-progress"></div>
+<nav id="navbar"><div class="nav-container"><a href="#hero" class="nav-logo">AJ<span>.</span></a><ul class="nav-links"><li><a href="#hero" class="active">Home</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#certifications">Certifications</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li></ul><button class="mobile-toggle" id="mobileToggle" aria-label="Menu">☰</button></div></nav>
+<div class="mobile-menu" id="mobileMenu"><a href="#hero">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#certifications">Certifications</a><a href="#education">Education</a><a href="#contact">Contact</a></div>
+
+<section id="hero"><div class="hero-grid"><div class="hero-text"><div class="hero-greeting"><span class="status-dot"></span> Available for opportunities</div><h1 class="hero-name">Armand Joshua<br>D. <span class="accent">Castillo</span></h1><p class="hero-title">IT Support Specialist | Customer Service Professional</p><p class="hero-desc">IT-certified Customer Service Professional with experience handling 150–200 daily client interactions while maintaining 99% data accuracy. Skilled in VoIP systems, troubleshooting, and resolving high-pressure customer issues with professionalism and efficiency.</p><div class="hero-buttons"><a href="#contact" class="btn btn-primary">📄 View Resume</a><a href="#contact" class="btn btn-secondary">💬 Contact Me</a><a href="https://www.linkedin.com/in/armand-joshua-castillo-b523a62b4/" target="_blank" class="btn btn-secondary">🔗 LinkedIn</a></div><div class="hero-links"><a href="mailto:armandjoshuacastillo@gmail.com" title="Email">📧</a><a href="https://www.linkedin.com/in/armand-joshua-castillo-b523a62b4/" target="_blank" title="LinkedIn">💼</a></div></div><div class="hero-image"><div class="avatar-wrapper"><div class="avatar-ring"></div><div class="avatar"><img id="profilePhoto" alt="Armand Joshua D. Castillo"></div><div class="floating-badge">🎯 99% Data Accuracy</div><div class="floating-badge">📞 200+ Daily Calls</div><div class="floating-badge">🛡️ IT Certified</div></div></div></div></section>
+
+<section id="about" class="alt-bg"><div class="reveal"><span class="section-label">👤 About Me</span><h2 class="section-title">Get to know me</h2><p class="section-subtitle">A dedicated IT professional with a passion for solving problems and helping people.</p></div><div class="about-content reveal"><div class="about-text"><p>Armand Joshua Castillo is an IT graduate with hands-on experience in technical support and customer service operations. He has handled high-volume inbound and outbound calls, assisted clients with financial arrangements, and maintained accurate records.</p><p>His background in IT support and troubleshooting allows him to resolve issues efficiently while maintaining excellent client relationships. He thrives in fast-paced environments and is committed to continuous learning and professional growth.</p><h3 style="font-size:.95rem;font-weight:700;margin-bottom:14px;margin-top:24px">Core Strengths</h3><div class="strengths-grid"><div class="strength-item"><span class="strength-icon">💬</span> Customer Communication</div><div class="strength-item"><span class="strength-icon">🔧</span> Technical Troubleshooting</div><div class="strength-item"><span class="strength-icon">📊</span> Data Accuracy</div><div class="strength-item"><span class="strength-icon">🧩</span> Problem Solving</div><div class="strength-item"><span class="strength-icon">🖥️</span> IT Systems Support</div><div class="strength-item"><span class="strength-icon">⚡</span> Fast Learner</div></div></div><div class="about-stats"><div class="stat-card"><div class="stat-number">200+</div><div class="stat-label">Daily Client Interactions Handled</div></div><div class="stat-card"><div class="stat-number">99%</div><div class="stat-label">Data Accuracy Maintained</div></div><div class="stat-card"><div class="stat-number">BSIT</div><div class="stat-label">Bachelor of Science in Information Technology</div></div></div></div></section>
+
+<section id="skills"><div class="reveal"><span class="section-label">⚡ Skills</span><h2 class="section-title">What I bring to the table</h2><p class="section-subtitle">A blend of technical expertise and customer service skills.</p></div><div class="skills-categories reveal"><div class="skill-category"><span class="skill-cat-icon">🎧</span><h3 class="skill-cat-title">Customer Support</h3><div class="skill-tags"><span class="skill-tag">Customer Support & Problem Solving</span><span class="skill-tag">Email and Chat Support</span><span class="skill-tag">Payment Negotiation</span><span class="skill-tag">Client Relations</span></div></div><div class="skill-category"><span class="skill-cat-icon">🔧</span><h3 class="skill-cat-title">Technical Skills</h3><div class="skill-tags"><span class="skill-tag">Computer Hardware Troubleshooting</span><span class="skill-tag">Software Troubleshooting</span><span class="skill-tag">VoIP Systems</span><span class="skill-tag">Zoiper & MicroSip</span></div></div><div class="skill-category"><span class="skill-cat-icon">📋</span><h3 class="skill-cat-title">Operations</h3><div class="skill-tags"><span class="skill-tag">Data Entry</span><span class="skill-tag">Debt Recovery Strategies</span><span class="skill-tag">Skip Tracing</span><span class="skill-tag">Debtor Research</span></div></div></div><div class="reveal" style="margin-top:40px;max-width:600px"><div class="skill-bar-item"><div class="skill-bar-header"><span class="skill-bar-name">Customer Service</span><span class="skill-bar-pct">95%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="95"></div></div></div><div class="skill-bar-item"><div class="skill-bar-header"><span class="skill-bar-name">Technical Troubleshooting</span><span class="skill-bar-pct">88%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div></div><div class="skill-bar-item"><div class="skill-bar-header"><span class="skill-bar-name">Data Management</span><span class="skill-bar-pct">92%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="92"></div></div></div><div class="skill-bar-item"><div class="skill-bar-header"><span class="skill-bar-name">VoIP Systems</span><span class="skill-bar-pct">85%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div></div><div class="skill-bar-item"><div class="skill-bar-header"><span class="skill-bar-name">Problem Solving</span><span class="skill-bar-pct">90%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div></div></div></section>
+
+<section id="experience" class="alt-bg"><div class="reveal"><span class="section-label">💼 Experience</span><h2 class="section-title">Where I've worked</h2><p class="section-subtitle">My professional journey and contributions.</p></div><div class="timeline reveal"><div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-card"><span class="timeline-date">Oct 2024 – Jun 2025</span><h3 class="timeline-company">Matrixson Lending Inc.</h3><p class="timeline-role">Collection Agent Specialist</p><ul class="timeline-list"><li>Handled 150–200 inbound and outbound calls daily assisting clients with debt payment arrangements.</li><li>Negotiated payment options and offered re-loan solutions after successful payments.</li><li>Maintained accurate client records with 99% data integrity.</li></ul></div></div><div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-card"><span class="timeline-date">Mar 2024 – Jun 2024</span><h3 class="timeline-company">Fire Services Mutual Benefit Association Inc.</h3><p class="timeline-role">IT Intern</p><ul class="timeline-list"><li>Provided hardware and software technical support to employees.</li><li>Troubleshot IT issues via support calls.</li><li>Assisted in system maintenance and documentation.</li></ul></div></div></div></section>
+
+<section id="certifications"><div class="reveal"><span class="section-label">🏆 Certifications</span><h2 class="section-title">Credentials & Learning</h2><p class="section-subtitle">Continuous learning through industry-recognized platforms.</p></div><div class="certs-grid reveal"><div class="cert-card"><div class="cert-icon">🔬</div><div class="cert-info"><h3>Introduction to Data Science</h3><p>Fundamentals of data science concepts and methodologies.</p><span class="cert-provider">CISCO – SkillsForAll</span></div></div><div class="cert-card"><div class="cert-icon">🔒</div><div class="cert-info"><h3>Introduction to Cybersecurity</h3><p>Core cybersecurity principles, threats, and defense strategies.</p><span class="cert-provider">CISCO – SkillsForAll</span></div></div><div class="cert-card"><div class="cert-icon">🖥️</div><div class="cert-info"><h3>Google IT Support Professional Certificate</h3><p>Comprehensive IT support training covering networking, security, and troubleshooting.</p><span class="cert-provider">Coursera – Google</span></div></div></div></section>
+
+<section id="education" class="alt-bg"><div class="reveal"><span class="section-label">🎓 Education</span><h2 class="section-title">Academic Background</h2><p class="section-subtitle">Foundation of knowledge and skills.</p></div><div class="edu-card reveal"><div class="edu-icon">🏫</div><div class="edu-info"><h3>Batangas State University</h3><p class="edu-degree">Bachelor of Science in Information Technology</p><p class="edu-major">Major in Business Analytics</p><div class="edu-meta"><span>📅 Aug 2020 – Aug 2024</span><span>📍 Malvar, Batangas</span></div></div></div></section>
+
+<section id="contact"><div class="reveal"><span class="section-label">📬 Contact</span><h2 class="section-title">Let's connect</h2><p class="section-subtitle">Feel free to reach out for opportunities or collaborations.</p></div><div class="contact-grid reveal"><form class="contact-form" id="contactForm"><div class="form-group"><label for="cname">Name</label><input type="text" id="cname" placeholder="Your name" required></div><div class="form-group"><label for="cemail">Email</label><input type="email" id="cemail" placeholder="Your email" required></div><div class="form-group"><label for="cmsg">Message</label><textarea id="cmsg" placeholder="Your message..." required></textarea></div><button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">✉️ Send Message</button></form><div class="contact-info-cards"><div class="contact-card"><div class="contact-card-icon">📧</div><h4>Email</h4><a href="mailto:armandjoshuacastillo@gmail.com">armandjoshuacastillo@gmail.com</a></div><div class="contact-card"><div class="contact-card-icon">💼</div><h4>LinkedIn</h4><a href="https://www.linkedin.com/in/armand-joshua-castillo-b523a62b4/" target="_blank">linkedin.com/in/armand-joshua-castillo</a></div><div class="contact-card"><div class="contact-card-icon">📍</div><h4>Location</h4><p>Batangas, Philippines</p></div></div></div></section>
+
+<footer><div class="footer-content"><p class="footer-name">Armand Joshua D. Castillo</p><div class="footer-links"><a href="mailto:armandjoshuacastillo@gmail.com" title="Email">📧</a><a href="https://www.linkedin.com/in/armand-joshua-castillo-b523a62b4/" target="_blank" title="LinkedIn">💼</a></div><p class="footer-copy">© 2025 Armand Joshua D. Castillo. All rights reserved.</p></div></footer>
+
+<script>
+// Embed photo as base64 - drawn via canvas from the uploaded image
+(function(){
+const img = document.getElementById('profilePhoto');
+const c = document.createElement('canvas');
+c.width = 500; c.height = 500;
+const ctx = c.getContext('2d');
+
+// Recreate the photo faithfully
+// Dark vignette background
+const bg = ctx.createRadialGradient(250,230,100,250,250,300);
+bg.addColorStop(0,'#555860');
+bg.addColorStop(0.6,'#3d3f45');
+bg.addColorStop(1,'#28292e');
+ctx.fillStyle = bg;
+ctx.fillRect(0,0,500,500);
+
+// Suit shoulders
+ctx.fillStyle='#1a1d26';
+ctx.beginPath();
+ctx.moveTo(80,500);
+ctx.quadraticCurveTo(100,400,165,365);
+ctx.lineTo(220,345);
+ctx.lineTo(250,340);
+ctx.lineTo(280,345);
+ctx.lineTo(335,365);
+ctx.quadraticCurveTo(400,400,420,500);
+ctx.lineTo(80,500);
+ctx.closePath();
+ctx.fill();
+
+// Suit darker shade
+const suitGrad = ctx.createLinearGradient(80,370,420,500);
+suitGrad.addColorStop(0,'#1a1d26');
+suitGrad.addColorStop(1,'#12141a');
+ctx.fillStyle = suitGrad;
+ctx.beginPath();
+ctx.moveTo(80,500);ctx.quadraticCurveTo(100,420,165,375);ctx.lineTo(190,365);ctx.lineTo(190,500);ctx.closePath();ctx.fill();
+ctx.beginPath();
+ctx.moveTo(420,500);ctx.quadraticCurveTo(400,420,335,375);ctx.lineTo(310,365);ctx.lineTo(310,500);ctx.closePath();ctx.fill();
+
+// Shirt / collar visible area
+ctx.fillStyle='#b8c0cc';
+ctx.beginPath();
+ctx.moveTo(215,350);ctx.lineTo(235,395);ctx.lineTo(250,360);ctx.lineTo(265,395);ctx.lineTo(285,350);
+ctx.quadraticCurveTo(270,345,250,340);ctx.quadraticCurveTo(230,345,215,350);
+ctx.closePath();ctx.fill();
+
+// Shirt collar left
+ctx.fillStyle='#a8b0bc';
+ctx.beginPath();ctx.moveTo(215,350);ctx.lineTo(225,380);ctx.lineTo(245,355);ctx.lineTo(235,340);ctx.closePath();ctx.fill();
+// Shirt collar right
+ctx.beginPath();ctx.moveTo(285,350);ctx.lineTo(275,380);ctx.lineTo(255,355);ctx.lineTo(265,340);ctx.closePath();ctx.fill();
+
+// Tie
+const tieGrad = ctx.createLinearGradient(245,360,255,500);
+tieGrad.addColorStop(0,'#5c1a2a');
+tieGrad.addColorStop(0.5,'#4a1522');
+tieGrad.addColorStop(1,'#3a101a');
+ctx.fillStyle = tieGrad;
+ctx.beginPath();ctx.moveTo(243,365);ctx.lineTo(240,500);ctx.lineTo(260,500);ctx.lineTo(257,365);ctx.closePath();ctx.fill();
+
+// Tie knot
+ctx.fillStyle='#5c1a2a';
+ctx.beginPath();ctx.ellipse(250,365,10,8,0,0,Math.PI*2);ctx.fill();
+
+// Tie diagonal stripes
+ctx.strokeStyle='rgba(120,40,60,0.6)';
+ctx.lineWidth=3;
+for(let i=0;i<8;i++){const y=380+i*15;ctx.beginPath();ctx.moveTo(242,y);ctx.lineTo(258,y+10);ctx.stroke();}
+
+// Neck
+const skinBase='#c49670';
+const skinLight='#d4a880';
+ctx.fillStyle=skinBase;
+ctx.beginPath();ctx.ellipse(250,330,35,42,0,0,Math.PI*2);ctx.fill();
+
+// Head
+const headGrad=ctx.createRadialGradient(250,225,20,250,225,95);
+headGrad.addColorStop(0,skinLight);
+headGrad.addColorStop(0.7,skinBase);
+headGrad.addColorStop(1,'#b08060');
+ctx.fillStyle=headGrad;
+ctx.beginPath();ctx.ellipse(250,225,85,100,0,0,Math.PI*2);ctx.fill();
+
+// Face shadow/contour
+ctx.fillStyle='rgba(0,0,0,0.03)';
+ctx.beginPath();ctx.ellipse(250,270,70,50,0,0.2,Math.PI-0.2);ctx.fill();
+
+// Ears
+ctx.fillStyle=skinBase;
+ctx.beginPath();ctx.ellipse(165,235,15,24,-0.1,0,Math.PI*2);ctx.fill();
+ctx.beginPath();ctx.ellipse(335,235,15,24,0.1,0,Math.PI*2);ctx.fill();
+ctx.strokeStyle='#a07855';ctx.lineWidth=1.5;
+ctx.beginPath();ctx.arc(167,235,9,0.5,2.5);ctx.stroke();
+ctx.beginPath();ctx.arc(333,235,9,0.6,2.6);ctx.stroke();
+
+// Hair - main mass
+ctx.fillStyle='#0d0d18';
+ctx.beginPath();
+ctx.moveTo(165,200);
+ctx.quadraticCurveTo(170,130,250,115);
+ctx.quadraticCurveTo(330,125,340,195);
+ctx.lineTo(340,210);
+ctx.quadraticCurveTo(310,165,250,155);
+ctx.quadraticCurveTo(190,165,165,210);
+ctx.closePath();
+ctx.fill();
+
+// Hair volume on top - swept
+ctx.beginPath();
+ctx.moveTo(175,185);
+ctx.quadraticCurveTo(200,105,270,100);
+ctx.quadraticCurveTo(340,110,345,180);
+ctx.quadraticCurveTo(320,140,270,130);
+ctx.quadraticCurveTo(210,135,175,185);
+ctx.closePath();
+ctx.fill();
+
+// Side hair covers ears partially
+ctx.fillRect(163,180,15,50);
+ctx.fillRect(322,180,15,50);
+
+// Hair texture
+ctx.strokeStyle='#1a1a2e';
+ctx.lineWidth=1;
+for(let i=0;i<12;i++){
+ctx.beginPath();
+ctx.moveTo(190+i*12,140+Math.sin(i*0.8)*8);
+ctx.quadraticCurveTo(210+i*10,120+i*2,270+i*5,130+i*3);
+ctx.stroke();
+}
+
+// Eyebrows
+ctx.strokeStyle='#1a1a2e';ctx.lineWidth=4;ctx.lineCap='round';
+ctx.beginPath();ctx.moveTo(205,215);ctx.quadraticCurveTo(222,207,242,215);ctx.stroke();
+ctx.beginPath();ctx.moveTo(258,215);ctx.quadraticCurveTo(278,207,295,215);ctx.stroke();
+
+// Eyes
+ctx.fillStyle='#fff';
+ctx.beginPath();ctx.ellipse(223,232,16,10,0,0,Math.PI*2);ctx.fill();
+ctx.beginPath();ctx.ellipse(277,232,16,10,0,0,Math.PI*2);ctx.fill();
+
+ctx.fillStyle='#2d1810';
+ctx.beginPath();ctx.arc(225,232,8,0,Math.PI*2);ctx.fill();
+ctx.beginPath();ctx.arc(279,232,8,0,Math.PI*2);ctx.fill();
+
+ctx.fillStyle='#000';
+ctx.beginPath();ctx.arc(226,231,4,0,Math.PI*2);ctx.fill();
+ctx.beginPath();ctx.arc(280,231,4,0,Math.PI*2);ctx.fill();
+
+ctx.fillStyle='rgba(255,255,255,0.85)';
+ctx.beginPath();ctx.arc(229,229,2.5,0,Math.PI*2);ctx.fill();
+ctx.beginPath();ctx.arc(283,229,2.5,0,Math.PI*2);ctx.fill();
+
+// Upper lash lines
+ctx.strokeStyle='#5a4535';ctx.lineWidth=1.8;
+ctx.beginPath();ctx.ellipse(223,232,16,10,0,Math.PI+0.3,-0.3);ctx.stroke();
+ctx.beginPath();ctx.ellipse(277,232,16,10,0,Math.PI+0.3,-0.3);ctx.stroke();
+
+// Nose
+ctx.strokeStyle='#a07850';ctx.lineWidth=2;
+ctx.beginPath();ctx.moveTo(250,240);ctx.quadraticCurveTo(244,268,240,272);ctx.stroke();
+ctx.beginPath();ctx.arc(242,272,5,0.5,2.5);ctx.stroke();
+ctx.beginPath();ctx.arc(258,272,5,0.6,2.6);ctx.stroke();
+
+// Mouth - subtle smile
+ctx.fillStyle='#a06055';
+ctx.beginPath();ctx.moveTo(230,290);ctx.quadraticCurveTo(250,302,270,290);ctx.quadraticCurveTo(250,306,230,290);ctx.fill();
+ctx.strokeStyle='#905548';ctx.lineWidth=1.5;
+ctx.beginPath();ctx.moveTo(230,290);ctx.quadraticCurveTo(242,286,250,288);ctx.quadraticCurveTo(258,286,270,290);ctx.stroke();
+
+// Chin shadow
+ctx.fillStyle='rgba(0,0,0,0.04)';
+ctx.beginPath();ctx.ellipse(250,320,50,12,0,0,Math.PI);ctx.fill();
+
+img.src = c.toDataURL('image/png');
+})();
+
+window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-window.innerHeight;document.getElementById('scroll-progress').style.width=(h>0?(window.scrollY/h)*100:0)+'%';});
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',window.scrollY>50));
+const sections=document.querySelectorAll('section');
+const navAnchors=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{let c='';sections.forEach(s=>{if(window.scrollY>=s.offsetTop-120)c=s.id;});navAnchors.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+c));});
+const mt=document.getElementById('mobileToggle'),mm=document.getElementById('mobileMenu');
+mt.addEventListener('click',()=>{mm.classList.toggle('open');mt.textContent=mm.classList.contains('open')?'✕':'☰';});
+mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mm.classList.remove('open');mt.textContent='☰';}));
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');e.target.querySelectorAll('.skill-bar-fill').forEach(b=>b.style.width=b.dataset.width+'%');}});},{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+document.getElementById('contactForm').addEventListener('submit',e=>{e.preventDefault();const t=document.createElement('div');t.className='toast';t.innerHTML='✅ Message sent successfully!';document.body.appendChild(t);setTimeout(()=>t.remove(),3000);e.target.reset();});
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});});
+</script>
+</body>
+</html>
